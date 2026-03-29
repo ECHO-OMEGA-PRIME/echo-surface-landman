@@ -1,0 +1,39 @@
+name = "echo-surface-landman"
+main = "src/index.ts"
+compatibility_date = "2024-12-01"
+usage_model = "unbound"
+
+[triggers]
+crons = ["0 8 * * 1"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "echo-surface-landman"
+database_id = "bccc13c9-c04c-450f-883c-2f393a6e7504"
+
+[[kv_namespaces]]
+binding = "CACHE"
+id = "8df7a7043bdf48cfacfb1a70a81f8fbb"
+
+[[services]]
+binding = "SVC_ENGINE_RUNTIME"
+service = "echo-engine-runtime"
+
+[[services]]
+binding = "SVC_SHARED_BRAIN"
+service = "echo-shared-brain"
+
+[[services]]
+binding = "SVC_BOOKING"
+service = "echo-booking"
+
+[[services]]
+binding = "SVC_CALENDAR"
+service = "echo-calendar"
+
+[[services]]
+binding = "SVC_SPEAK_CLOUD"
+service = "echo-speak-cloud"
+
+[vars]
+WORKER_VERSION = "1.0.0"
